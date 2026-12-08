@@ -43,6 +43,49 @@ def whitelisted(ta, tb):
     return False
 
 
+def bbval(bb, ax):
+    return {"X": bb.XLength, "Y": bb.YLength, "Z": bb.ZLength, "XMIN": bb.XMin, "YMIN": bb.YMin, "ZMIN": bb.ZMin,
+            "XC": bb.Center.x, "YC": bb.Center.y, "ZC": bb.Center.z}[ax]
+
+
+def arm_pl():
+    sys.path.insert(0, os.path.join(ROOT, "design"))
+    from params import P
+    a = P.arm
+    c = App.Vector(a.shoulder_x, P.body.W / 2 + a.shoulder_y_off, a.shoulder_z)
+    return App.Placement(App.Vector(0, 0, 0), App.Rotation(App.Vector(0, 1, 0), a.pitch_deg), c)
+
+
+def ref_value(doc, feats, ref):
+    """Wartość wymiaru odczytana niezależnie z modelu na podstawie odnośnika z arkusza."""
+    p = ref.split(":")
+    kind = p[0]
+    if kind == "bbox":
+        sb = App.BoundBox()
+        for o in feats:
+            if p[1] == "ALL" or o.Zespol == p[1]:
+                sb.add(o.Shape.optimalBoundingBox())
+        return bbval(sb, p[2])
+    if kind == "obj":
+        return bbval(doc.getObject(p[1]).Shape.optimalBoundingBox(), p[2])
+    if kind == "dist":
+        a = doc.getObject(p[1]).Shape.optimalBoundingBox().Center
+        b = doc.getObject(p[2]).Shape.optimalBoundingBox().Center
+        return abs({"X": a.x - b.x, "Y": a.y - b.y, "Z": a.z - b.z}[p[3]])
+    if kind in ("arm", "armall"):
+        pl = arm_pl()
+        sb = App.BoundBox()
+        objs = [doc.getObject(p[1])] if kind == "arm" else [o for o in feats if o.Zespol == p[1] and o.Ruchoma]
+        for o in objs:
+            s = o.Shape.copy()
+            s.transformShape(pl.toMatrix())
+            sb.add(s.optimalBoundingBox())
+        return bbval(sb, p[2])
+    if kind == "val":
+        return float(p[1])
+    return None
+
+
 def main():
     doc = App.openDocument(SRC)
     feats = [o for o in doc.Objects if o.TypeId == "Part::Feature"]
@@ -103,7 +146,7 @@ def main():
     # bounding box całości vs wymiary na arkuszach
     bb = App.BoundBox()
     for o in feats:
-        bb.add(o.Shape.BoundBox)
+        bb.add(o.Shape.optimalBoundingBox())
     print("Gabaryt modelu [mm]: X %.1f, Y %.1f, Z %.1f" % (bb.XLength, bb.YLength, bb.ZLength))
     svgs = sorted(glob.glob(os.path.join(BP, "*.svg"))) + sorted(glob.glob(os.path.join(EX, "*.svg")))
     if svgs:
@@ -113,21 +156,7 @@ def main():
             txt = open(f, encoding="utf-8").read()
             for m in re.finditer(r'data-dim="([^"]+)" data-ref="([^"]+)"', txt):
                 val, ref = float(m.group(1)), m.group(2)
-                exp = None
-                if ref.startswith("bbox:"):
-                    _, scope, ax = ref.split(":")
-                    sb = App.BoundBox()
-                    for o in feats:
-                        if scope == "ALL" or o.Zespol == scope:
-                            sb.add(o.Shape.BoundBox)
-                    exp = {"X": sb.XLength, "Y": sb.YLength, "Z": sb.ZLength}[ax]
-                elif ref.startswith("obj:"):
-                    _, name, ax = ref.split(":")
-                    ob = doc.getObject(name)
-                    exp = {"X": ob.Shape.BoundBox.XLength, "Y": ob.Shape.BoundBox.YLength, "Z": ob.Shape.BoundBox.ZLength,
-                           "D": ob.Shape.BoundBox.ZLength}[ax]
-                elif ref.startswith("val:"):
-                    exp = float(ref.split(":")[1])
+                exp = ref_value(doc, feats, ref)
                 nd += 1
                 if exp is None or abs(round(exp) - val) > 0.6:
                     ok_all = False
@@ -148,10 +177,11 @@ def main():
                 with open(png, "rb") as fh:
                     head = fh.read(24)
                 w, h = struct.unpack(">II", head[16:24])
-                a1 = "A1" in os.path.basename(base) or "MASTER" in base.upper()
-                mm = (841, 594) if a1 else (420, 297)
+                nm = os.path.basename(base).upper()
+                fmt = "A1" if "_A1" in nm else ("A2" if "_A2" in nm else "A3")
+                mm = {"A1": (841, 594), "A2": (594, 420), "A3": (420, 297)}[fmt]
                 dpi = w / (mm[0] / 25.4)
-                need = 195 if a1 else 295
+                need = {"A1": 195, "A2": 245, "A3": 295}[fmt]
                 report("rozdzielczość %s" % os.path.basename(png), dpi >= need, "%dx%d px = %.0f DPI" % (w, h, dpi))
     nok = sum(1 for _, ok in results if not ok)
     print("PODSUMOWANIE QA: %d testów, %d błędów" % (len(results), nok))
