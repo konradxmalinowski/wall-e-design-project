@@ -777,7 +777,6 @@ def build_head():
     zg0 = zf + 0.5
     pin = cylZ(12, zg0, zg0 + 8, motor_c.x, motor_c.y)
     pin = fuse([pin] + [rot_about(box(motor_c.x + 11, motor_c.x + 14, motor_c.y - 1.5, motor_c.y + 1.5, zg0, zg0 + 8), V(motor_c.x, motor_c.y, 0), V(0, 0, 1), k * 30) for k in range(12)])
-    pin = solid_of(pin.cut(cylZ(13.95, zg0 - 1, zg0 + 9, motor_c.x, motor_c.y).cut(cylZ(13.5, zg0 - 1, zg0 + 9, motor_c.x, motor_c.y))))
     add(A, "Ruchome", "Zebnik_napedowy", "Zębnik napędu obrotu", solid_of(pin.common(cylZ(14, zg0, zg0 + 8, motor_c.x, motor_c.y))))
     # wieżyczka z wieńcem zębatym
     gear = cylZ(48, zg0, zg0 + 8, bx, by)
@@ -821,7 +820,7 @@ def build_head():
     # widelec i przegub pochylenia
     fz0 = z3t
     tz = fz0 + 25.5  # oś pochylenia
-    fork = fuse([cylZ(24, fz0, fz0 + 8, bx, by)] +
+    fork = fuse([fillet(box(bx - 18, bx + 18, by - 34, by + 34, fz0, fz0 + 8), 4, lambda e: is_parallel(e, V(0, 0, 1)))] +
                 [box(bx - 16, bx + 16, by + ya, by + yb, fz0 + 7.99, tz + 14) for (ya, yb) in ((26, 34), (-34, -26))])
     fork = fillet(fork, 6, lambda e: is_parallel(e, V(0, 1, 0)) and e.BoundBox.ZMin > tz + 13.9)
     fork = solid_of(fork.cut(cylY(6, by - 50, by + 50, bx, tz)))
@@ -905,11 +904,11 @@ def build_details():
     # hak holowniczy
     x0 = -P.body.L / 2
     hook = fuse([box(x0 - 10, x0, -30, 30, 85, 120), cylY(6, -22, 22, x0 - 20, 100)])
-    hook = fuse([hook, box(x0 - 26, x0 - 9.99, -22, -14, 94, 106), box(x0 - 26, x0 - 9.99, 14, 22, 94, 106)])
+    hook = fuse([hook, box(x0 - 28, x0 - 9.99, -22, -14, 90, 110), box(x0 - 28, x0 - 9.99, 14, 22, 90, 110)])
     hook = solid_of(hook.cut(cylY(6, -40, 40, x0 - 20, 100)))
     add(A, "Stale", "Zaczep_holowniczy", "Zaczep holowniczy", hook)
     add(A, "Stale", "Sworzen_zaczepu", "Sworzeń zaczepu", fuse([cylY(6, -26, 26, x0 - 20, 100), cylY(9, 26, 29, x0 - 20, 100)]))
-    add(A, "Stale", "Sruby_zaczepu", "Śruba M6", compound([place(bolt_head(), V(x0 - 10, py, pz), V(-1, 0, 0)) for py in (-24, 24) for pz in (88, 116)]))
+    add(A, "Stale", "Sruby_zaczepu", "Śruba M6", compound([place(bolt_head(), V(x0 - 10, py, pz), V(-1, 0, 0)) for py in (-28, 28) for pz in (88, 116)]))
 
 
 # ---------------------------------------------------------------------------
