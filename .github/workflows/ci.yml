@@ -1,0 +1,48 @@
+name: Checks
+
+on:
+  push:
+    branches: [main, project-page]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  model:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Published files, rebuild: false }
+          - { name: Model rebuilt from scripts, rebuild: true }
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONIOENCODING: utf-8
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: cad
+          create-args: --channel conda-forge freecad
+          cache-environment: true
+
+      - name: Rebuild the model
+        if: matrix.rebuild
+        run: |
+          freecadcmd --version
+          freecadcmd cad/scripts/build_model.py
+
+      # FreeCAD does not pass the result on, so the summary line decides.
+      - name: Check the geometry and the drawings
+        run: |
+          freecadcmd cad/scripts/qa_check.py | tee qa.txt
+          grep -q 'PODSUMOWANIE QA: .* 0 błędów' qa.txt
