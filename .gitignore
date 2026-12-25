@@ -2,3 +2,4 @@ cad/build/
 __pycache__/
 *.FCBak
 *.FCBak
+site/files/

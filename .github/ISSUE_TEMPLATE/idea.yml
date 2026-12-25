@@ -1,0 +1,14 @@
+name: Idea
+description: A new part, sheet or change to the scripts
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you add or change?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it make easier or better?

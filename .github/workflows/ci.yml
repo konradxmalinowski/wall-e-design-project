@@ -2,7 +2,7 @@ name: Checks
 
 on:
   push:
-    branches: [main, project-page]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

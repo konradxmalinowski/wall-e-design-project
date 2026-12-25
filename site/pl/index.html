@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ec">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>KOMPAKT-7: robot na gąsienicach zamodelowany w Pythonie</title>
+  <meta name="description" content="Otwarty model CAD robota-kompaktora na gąsienicach. Skrypty w Pythonie budują go we FreeCAD i z tej samej geometrii rysują sześć arkuszy. Pliki STEP i PDF do pobrania.">
+  <link rel="canonical" href="https://konradxmalinowski.github.io/wall-e-design-project/pl/">
+  <link rel="alternate" hreflang="en" href="https://konradxmalinowski.github.io/wall-e-design-project/">
+  <link rel="alternate" hreflang="pl" href="https://konradxmalinowski.github.io/wall-e-design-project/pl/">
+  <meta property="og:title" content="KOMPAKT-7: robot na gąsienicach zamodelowany w Pythonie">
+  <meta property="og:description" content="Otwarty model CAD robota-kompaktora na gąsienicach. Skrypty w Pythonie budują go we FreeCAD i z tej samej geometrii rysują sześć arkuszy. Pliki STEP i PDF do pobrania.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://konradxmalinowski.github.io/wall-e-design-project/pl/">
+  <meta property="og:image" content="https://konradxmalinowski.github.io/wall-e-design-project/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <header class="top"><div class="wrap">
+    <a class="name" href="./"><img src="../icon.png" width="28" height="28" alt="">KOMPAKT-7</a>
+    <nav aria-label="Główna">
+      <a href="#sheets">Rysunki</a>
+      <a href="#dimensions">Wymiary</a>
+      <a href="#checks">Kontrola</a>
+      <a href="#files">Pliki</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div></header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Robot na gąsienicach zamodelowany w Pythonie.</h1>
+        <p class="lead">KOMPAKT-7 zbiera śmieci i prasuje je w kostki, przynajmniej na papierze. Skrypty w Pythonie budują jego 324 części we FreeCAD i z tej samej geometrii robią rysunki. Samego robota nikt nie zbudował.</p>
+        <p class="actions">
+          <a class="button" href="../files/KOMPAKT-7_MASTER_A1.pdf">Otwórz rysunek A1</a>
+          <a href="https://github.com/konradxmalinowski/wall-e-design-project">Kod na GitHubie</a>
+        </p>
+        <p class="muted">844 x 572 x 911 mm, pliki PDF i STEP, licencja MIT.</p>
+      </div>
+      <fieldset class="views">
+        <legend>Wybierz, skąd patrzysz</legend>
+        <div class="stage">
+          <img class="v-iso" src="../img/iso.webp" width="1000" height="1000" alt="Robot z przedniego rogu: żółty korpus na dwóch gąsienicach, dwa ramiona z chwytakami, otwarta klapa prasy i dwie kamery na maszcie">
+          <img class="v-left" src="../img/iso-left.webp" width="1000" height="1000" loading="lazy" alt="Robot z przodu od lewej strony, na korpusie kratka wentylacyjna">
+          <img class="v-rear" src="../img/iso-rear.webp" width="1000" height="1000" loading="lazy" alt="Robot od tyłu: klapa serwisowa, zaczep holowniczy i przewody wchodzące do kamer">
+          <img class="v-front" src="../img/front.webp" width="1000" height="1000" loading="lazy" alt="Widok z przodu: klapa prasy między gąsienicami, nad nią dwa obiektywy kamer">
+          <img class="v-side" src="../img/side.webp" width="1000" height="1000" loading="lazy" alt="Widok z prawego boku: ramię sięga przed gąsienicę, klapa prasy jest odchylona">
+          <img class="v-top" src="../img/top.webp" width="1000" height="1000" loading="lazy" alt="Widok z góry: obie gąsienice, oba ramiona i głowica z kamerami">
+        </div>
+        <div class="picks">
+          <label><input type="radio" name="view" id="v-iso" checked>Z rogu</label>
+          <label><input type="radio" name="view" id="v-left">Z lewej</label>
+          <label><input type="radio" name="view" id="v-rear">Z tyłu</label>
+          <label><input type="radio" name="view" id="v-front">Przód</label>
+          <label><input type="radio" name="view" id="v-side">Bok</label>
+          <label><input type="radio" name="view" id="v-top">Góra</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="sheets" aria-labelledby="sheets-title">
+      <h2 id="sheets-title">Sześć arkuszy z jednego modelu</h2>
+      <p class="muted">Każdy widok to rzut modelu 3D. Kliknij arkusz, żeby otworzyć PDF.</p>
+      <ul class="sheets">
+        <li><a href="../files/KOMPAKT-7_MASTER_A1.pdf">
+          <img src="../img/master.webp" width="1600" height="1130" loading="lazy" alt="">
+          <b>Cały robot, A1</b>
+          <span>Pięć rzutów, izometria z odnośnikami i tabela 116 typów części. PDF, 5,2 MB</span>
+        </a></li>
+        <li><a href="../files/KOMPAKT-7_A3_1_Glowica.pdf">
+          <img src="../img/head.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Głowica z kamerami, A3</b>
+          <span>Maszt teleskopowy i przekrój jednej kamery. PDF, 1,5 MB</span>
+        </a></li>
+        <li><a href="../files/KOMPAKT-7_A3_2_Korpus.pdf">
+          <img src="../img/body.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Korpus i prasa, A3</b>
+          <span>Komora prasy, zawias klapy w skali 1:1. PDF, 0,9 MB</span>
+        </a></li>
+        <li><a href="../files/KOMPAKT-7_A3_3_Gasienica.pdf">
+          <img src="../img/track.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Gąsienica, A3</b>
+          <span>46 ogniw na stronę, jedno ogniwo w skali 1:1. PDF, 1,7 MB</span>
+        </a></li>
+        <li><a href="../files/KOMPAKT-7_A3_4_Ramie.pdf">
+          <img src="../img/arm.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Ramię, A3</b>
+          <span>Chwytak z trzema palcami, przegub palca w skali 1:1. PDF, 0,6 MB</span>
+        </a></li>
+        <li><a href="../files/KOMPAKT-7_A2_Rozstrzelony.pdf">
+          <img src="../img/exploded.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Widok rozstrzelony, A2</b>
+          <span>Głowica, ramiona i gąsienice odsunięte od korpusu. PDF, 0,2 MB</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section id="dimensions" class="split" aria-labelledby="dimensions-title">
+      <div>
+        <h2 id="dimensions-title">Wymiary są w jednym pliku</h2>
+        <p>Wymiary projektowe zapisuję w <a href="https://github.com/konradxmalinowski/wall-e-design-project/blob/main/design/params.py"><code>design/params.py</code></a>. Po zmianie liczby i ponownym uruchomieniu skryptów zmienia się model, plik STEP i rysunki.</p>
+        <p>Lewa gąsienica i lewe ramię są zamodelowane część po części. Prawe to ich lustrzane odbicie.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Wymiar</th><th scope="col">Nazwa w pliku</th><th scope="col">Wartość</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Długość korpusu</th><td><code>body.<wbr>L</code></td><td>400 mm</td></tr>
+          <tr><th scope="row">Prześwit</th><td><code>body.<wbr>z0</code></td><td>70 mm</td></tr>
+          <tr><th scope="row">Otwarcie klapy prasy</th><td><code>body.<wbr>hatch_<wbr>open_<wbr>deg</code></td><td>28°</td></tr>
+          <tr><th scope="row">Podziałka ogniw gąsienicy</th><td><code>track.<wbr>pitch_<wbr>target</code></td><td>24 mm</td></tr>
+          <tr><th scope="row">Segmenty masztu</th><td><code>head.<wbr>mast_<wbr>len</code></td><td>120, 105, 95 mm</td></tr>
+          <tr><th scope="row">Pochylenie ramion</th><td><code>arm.<wbr>pitch_<wbr>deg</code></td><td>-22°</td></tr>
+          <tr><th scope="row">Człony palca</th><td><code>arm.<wbr>finger_<wbr>l1, finger_<wbr>l2</code></td><td>62, 48 mm</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="checks" aria-labelledby="checks-title">
+      <h2 id="checks-title">Co jest sprawdzane</h2>
+      <p>Skrypt wczytuje gotowe pliki i porównuje je ze sobą. GitHub uruchamia go po każdym pushu: raz na opublikowanych plikach, raz na modelu zbudowanym od zera. <a href="https://github.com/konradxmalinowski/wall-e-design-project/actions/workflows/ci.yml">Zobacz wyniki</a></p>
+      <dl class="checks">
+        <div><dt>Bryły</dt><dd>Wszystkie 605 brył jest poprawnych i żadna nie jest pusta.</dd></div>
+        <div><dt>Kolizje</dt><dd>Żadne dwie części nie zajmują tego samego miejsca, poza przewodami, które wchodzą w dławiki i pokrywy. Te styki są wypisane w skrypcie z nazwy.</dd></div>
+        <div><dt>Eksport STEP</dt><dd>Po ponownym wczytaniu do FreeCAD plik ma tyle samo brył i tę samą objętość z dokładnością do 0,1%.</dd></div>
+        <div><dt>Wymiary na arkuszach</dt><dd>45 wymiarów jest mierzonych jeszcze raz na modelu i porównywanych z liczbą na rysunku.</dd></div>
+        <div><dt>Arkusze</dt><dd>Każdy rysunek ma PDF i PNG, a PNG ma rozdzielczość odpowiednią do formatu papieru.</dd></div>
+      </dl>
+    </section>
+
+    <section id="files" class="rebuild" aria-labelledby="files-title">
+      <div>
+        <h2 id="files-title">Pobierz pliki</h2>
+        <ul>
+          <li><a href="../files/KOMPAKT-7.step" download>STEP</a>, otworzy go większość programów CAD, 13,8 MB</li>
+          <li><a href="../files/KOMPAKT-7.FCStd" download>Plik FreeCAD</a>, z kolorami i tabelą parametrów, 2 MB</li>
+        </ul>
+        <p>Rysunki w PDF są wyżej, a w SVG i PNG <a href="https://github.com/konradxmalinowski/wall-e-design-project/tree/main/presentation">w repozytorium</a>.</p>
+        <h3>Albo zbuduj je samodzielnie</h3>
+        <p>Potrzebny jest FreeCAD. Tak zbudujesz model na Linuksie, a Windows i rysunki opisuje README.</p>
+        <pre><code>git clone https://github.com/konradxmalinowski/wall-e-design-project.git
+cd wall-e-design-project
+export FREECADCMD=freecadcmd
+./run.sh cad/scripts/build_model.py
+./run.sh cad/scripts/qa_check.py</code></pre>
+      </div>
+      <div>
+        <h3>Czego w projekcie nie ma</h3>
+        <ul>
+          <li>Elektroniki, schematów i oprogramowania sterującego</li>
+          <li>Obliczeń wytrzymałości, tolerancji i kosztorysu</li>
+          <li>Fizycznego prototypu</li>
+        </ul>
+        <h3>Chcesz coś zmienić?</h3>
+        <p><a href="https://github.com/konradxmalinowski/wall-e-design-project/blob/main/CONTRIBUTING.md">Przewodnik dla współtwórców</a> (po angielsku) mówi, od czego zacząć, a <a href="https://github.com/konradxmalinowski/wall-e-design-project/issues">błędy i pomysły</a> zgłaszaj na GitHubie.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap muted">
+    <span>Autor: <a href="https://konrad.malinowski.ct8.pl/">Konrad Malinowski</a></span>
+    <span>Kod, model i rysunki: <a href="https://github.com/konradxmalinowski/wall-e-design-project/blob/main/LICENSE">MIT</a></span>
+    <p>Projekt fanowski. Sylwetka nawiązuje do robota z filmu WALL-E. Nie ma związku z firmami Disney i Pixar i nie zawiera materiałów z filmu.</p>
+  </div></footer>
+</body>
+</html>

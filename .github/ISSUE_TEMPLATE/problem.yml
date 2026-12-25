@@ -1,0 +1,27 @@
+name: Problem with the model or a drawing
+description: A part, a dimension, a sheet or a script is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what did you expect?
+      description: Name the sheet or the part. A screenshot helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [3D model, STEP file, Drawing sheet, Script, Project page]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CAD program or FreeCAD version, and system
+  - type: textarea
+    id: log
+    attributes:
+      label: Script output
+      render: text

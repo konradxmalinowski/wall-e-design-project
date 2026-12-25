@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ec">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>KOMPAKT-7: a tracked robot modelled in Python</title>
+  <meta name="description" content="Open source CAD model of a tracked compactor robot. Python scripts build it in FreeCAD and draw six blueprint sheets from the same geometry. STEP and PDF files to download.">
+  <link rel="canonical" href="https://konradxmalinowski.github.io/wall-e-design-project/">
+  <link rel="alternate" hreflang="en" href="https://konradxmalinowski.github.io/wall-e-design-project/">
+  <link rel="alternate" hreflang="pl" href="https://konradxmalinowski.github.io/wall-e-design-project/pl/">
+  <meta property="og:title" content="KOMPAKT-7: a tracked robot modelled in Python">
+  <meta property="og:description" content="Open source CAD model of a tracked compactor robot. Python scripts build it in FreeCAD and draw six blueprint sheets from the same geometry. STEP and PDF files to download.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://konradxmalinowski.github.io/wall-e-design-project/">
+  <meta property="og:image" content="https://konradxmalinowski.github.io/wall-e-design-project/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap">
+    <a class="name" href="./"><img src="icon.png" width="28" height="28" alt="">KOMPAKT-7</a>
+    <nav aria-label="Main">
+      <a href="#sheets">Drawings</a>
+      <a href="#dimensions">Dimensions</a>
+      <a href="#checks">Checks</a>
+      <a href="#files">Files</a>
+      <a href="pl/" hreflang="pl" lang="pl">Polski</a>
+    </nav>
+  </div></header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <h1>A tracked robot, modelled in Python.</h1>
+        <p class="lead">KOMPAKT-7 collects rubbish and presses it into blocks, on paper at least. Python scripts build its 324 parts in FreeCAD and draw the blueprints from the same geometry. Nobody has built the robot itself.</p>
+        <p class="actions">
+          <a class="button" href="files/KOMPAKT-7_MASTER_A1.pdf">Open the A1 drawing</a>
+          <a href="https://github.com/konradxmalinowski/wall-e-design-project">Source on GitHub</a>
+        </p>
+        <p class="muted">844 x 572 x 911 mm, PDF and STEP files, MIT licence.</p>
+      </div>
+      <fieldset class="views">
+        <legend>Pick a side to look from</legend>
+        <div class="stage">
+          <img class="v-iso" src="img/iso.webp" width="1000" height="1000" alt="The robot from its front corner: a yellow body on two tracks, two arms with grippers, an open press hatch and two cameras on a mast">
+          <img class="v-left" src="img/iso-left.webp" width="1000" height="1000" loading="lazy" alt="The robot from the front left, with the ventilation grille on the body">
+          <img class="v-rear" src="img/iso-rear.webp" width="1000" height="1000" loading="lazy" alt="The robot from behind: the service door, the tow hook and the cables running into the cameras">
+          <img class="v-front" src="img/front.webp" width="1000" height="1000" loading="lazy" alt="Front view: the press hatch between the tracks and the two camera lenses above">
+          <img class="v-side" src="img/side.webp" width="1000" height="1000" loading="lazy" alt="Right side view: the arm reaches forward past the track, the press hatch leans out">
+          <img class="v-top" src="img/top.webp" width="1000" height="1000" loading="lazy" alt="Top view: both tracks, both arms and the camera head">
+        </div>
+        <div class="picks">
+          <label><input type="radio" name="view" id="v-iso" checked>Corner</label>
+          <label><input type="radio" name="view" id="v-left">Left</label>
+          <label><input type="radio" name="view" id="v-rear">Rear</label>
+          <label><input type="radio" name="view" id="v-front">Front</label>
+          <label><input type="radio" name="view" id="v-side">Side</label>
+          <label><input type="radio" name="view" id="v-top">Top</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="sheets" aria-labelledby="sheets-title">
+      <h2 id="sheets-title">Six sheets from one model</h2>
+      <p class="muted">Every view is a projection of the 3D model. Click a sheet to open the PDF. The labels are in Polish.</p>
+      <ul class="sheets">
+        <li><a href="files/KOMPAKT-7_MASTER_A1.pdf">
+          <img src="img/master.webp" width="1600" height="1130" loading="lazy" alt="">
+          <b>Whole robot, A1</b>
+          <span>Five views, an isometric view with callouts and a table of 116 part types. PDF, 5.2 MB</span>
+        </a></li>
+        <li><a href="files/KOMPAKT-7_A3_1_Glowica.pdf">
+          <img src="img/head.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Camera head, A3</b>
+          <span>Telescopic mast and a section through one camera. PDF, 1.5 MB</span>
+        </a></li>
+        <li><a href="files/KOMPAKT-7_A3_2_Korpus.pdf">
+          <img src="img/body.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Body and press, A3</b>
+          <span>Press chamber, hatch hinge at 1:1. PDF, 0.9 MB</span>
+        </a></li>
+        <li><a href="files/KOMPAKT-7_A3_3_Gasienica.pdf">
+          <img src="img/track.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Track, A3</b>
+          <span>46 links on each side, one link at 1:1. PDF, 1.7 MB</span>
+        </a></li>
+        <li><a href="files/KOMPAKT-7_A3_4_Ramie.pdf">
+          <img src="img/arm.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Arm, A3</b>
+          <span>Three-finger gripper, finger joint at 1:1. PDF, 0.6 MB</span>
+        </a></li>
+        <li><a href="files/KOMPAKT-7_A2_Rozstrzelony.pdf">
+          <img src="img/exploded.webp" width="1100" height="778" loading="lazy" alt="">
+          <b>Exploded view, A2</b>
+          <span>Head, arms and tracks pulled away from the body. PDF, 0.2 MB</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section id="dimensions" class="split" aria-labelledby="dimensions-title">
+      <div>
+        <h2 id="dimensions-title">One file holds the dimensions</h2>
+        <p>Design dimensions live in <a href="https://github.com/konradxmalinowski/wall-e-design-project/blob/main/design/params.py"><code>design/params.py</code></a>. Change a number, run the scripts again, and the model, the STEP file and the drawings follow.</p>
+        <p>The left track and the left arm are modelled part by part. The right ones are their mirror image.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Dimension</th><th scope="col">Name in the file</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Body length</th><td><code>body.<wbr>L</code></td><td>400 mm</td></tr>
+          <tr><th scope="row">Ground clearance</th><td><code>body.<wbr>z0</code></td><td>70 mm</td></tr>
+          <tr><th scope="row">Press hatch opening</th><td><code>body.<wbr>hatch_<wbr>open_<wbr>deg</code></td><td>28°</td></tr>
+          <tr><th scope="row">Track link pitch</th><td><code>track.<wbr>pitch_<wbr>target</code></td><td>24 mm</td></tr>
+          <tr><th scope="row">Mast sections</th><td><code>head.<wbr>mast_<wbr>len</code></td><td>120, 105, 95 mm</td></tr>
+          <tr><th scope="row">Arm angle</th><td><code>arm.<wbr>pitch_<wbr>deg</code></td><td>-22°</td></tr>
+          <tr><th scope="row">Finger segments</th><td><code>arm.<wbr>finger_<wbr>l1, finger_<wbr>l2</code></td><td>62, 48 mm</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="checks" aria-labelledby="checks-title">
+      <h2 id="checks-title">What gets checked</h2>
+      <p>A script reads the finished files back and compares them. GitHub runs it on every push, once on the published files and once on a model rebuilt from zero. <a href="https://github.com/konradxmalinowski/wall-e-design-project/actions/workflows/ci.yml">See the results</a></p>
+      <dl class="checks">
+        <div><dt>Solids</dt><dd>All 605 solids are valid and none is empty.</dd></div>
+        <div><dt>Collisions</dt><dd>No two parts share volume, apart from cables that enter their glands and end caps. Those contacts are listed by name in the script.</dd></div>
+        <div><dt>STEP export</dt><dd>Read back into FreeCAD, the file has the same number of solids and the same volume to within 0.1%.</dd></div>
+        <div><dt>Dimensions on the sheets</dt><dd>45 dimensions are measured again on the model and compared with the number printed on the drawing.</dd></div>
+        <div><dt>Sheets</dt><dd>Every drawing has its PDF and PNG, and the PNG has the resolution its paper size needs.</dd></div>
+      </dl>
+    </section>
+
+    <section id="files" class="rebuild" aria-labelledby="files-title">
+      <div>
+        <h2 id="files-title">Take the files</h2>
+        <ul>
+          <li><a href="files/KOMPAKT-7.step" download>STEP</a>, opens in most CAD programs, 13.8 MB</li>
+          <li><a href="files/KOMPAKT-7.FCStd" download>FreeCAD file</a>, with colours and the parameter table, 2 MB</li>
+        </ul>
+        <p>The drawings are in PDF above, and in SVG and PNG <a href="https://github.com/konradxmalinowski/wall-e-design-project/tree/main/presentation">in the repository</a>.</p>
+        <h3>Or build them yourself</h3>
+        <p>You need FreeCAD. This rebuilds the model on Linux; the README has Windows and the drawings.</p>
+        <pre><code>git clone https://github.com/konradxmalinowski/wall-e-design-project.git
+cd wall-e-design-project
+export FREECADCMD=freecadcmd
+./run.sh cad/scripts/build_model.py
+./run.sh cad/scripts/qa_check.py</code></pre>
+      </div>
+      <div>
+        <h3>What the project does not have</h3>
+        <ul>
+          <li>Electronics, wiring diagrams or control software</li>
+          <li>Strength calculations, tolerances or a cost estimate</li>
+          <li>A physical prototype</li>
+        </ul>
+        <h3>Want to change something?</h3>
+        <p><a href="https://github.com/konradxmalinowski/wall-e-design-project/blob/main/CONTRIBUTING.md">The contributing guide</a> shows where to start, and <a href="https://github.com/konradxmalinowski/wall-e-design-project/issues">problems and ideas</a> go to GitHub.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap muted">
+    <span>Made by <a href="https://konrad.malinowski.ct8.pl/">Konrad Malinowski</a></span>
+    <span>Code, model and drawings: <a href="https://github.com/konradxmalinowski/wall-e-design-project/blob/main/LICENSE">MIT</a></span>
+    <p>A fan project. The silhouette refers to the robot from the film WALL-E. It has no connection with Disney or Pixar and uses no material from the film.</p>
+  </div></footer>
+</body>
+</html>
